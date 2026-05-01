@@ -1,5 +1,7 @@
 #include <stdint.h>
 
+extern int fib(int n);
+
 #define UART0_BASE 0x40200000u
 
 typedef struct {
@@ -31,10 +33,33 @@ static void uart_puts(const char *s) {
     }
 }
 
+static void uart_print_int(int i) {
+    char buffer[12]; // Enough for -2147483648 and null terminator
+    int pos = 0;
+
+    if (i < 0) {
+        uart_putc('-');
+        i = -i;
+    }
+
+    do {
+        buffer[pos++] = '0' + (i % 10);
+        i /= 10;
+    } while (i > 0);
+
+    // Reverse the buffer
+    for (int j = pos - 1; j >= 0; j--) {
+        uart_putc(buffer[j]);
+    }
+}
+
 int main(void) {
     uart_init();
 
     uart_puts("Hello from QEMU mps2-an505 Cortex-M33!\n");
+
+    int result = fib(10);
+    uart_print_int(result);
 
     while (1) {
     }

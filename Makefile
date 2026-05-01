@@ -15,12 +15,15 @@ LDFLAGS = \
   -nostdlib \
   -Wl,-Map=main.map
 
-OBJS = startup.o main.o
+OBJS = startup.o main.o fib.o
 
 all: main.elf main.bin
 
 main.elf: $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
+
+%.o: %.S
+	$(CC) $(CFLAGS) -c -o $@ $<
 
 main.bin: main.elf
 	$(OBJCOPY) -O binary $< $@
