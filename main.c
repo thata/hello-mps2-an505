@@ -1,6 +1,7 @@
 #include <stdint.h>
 
 extern int fib(int n);
+extern float fadd(float a, float b);
 
 #define UART0_BASE 0x40200000u
 
@@ -58,8 +59,17 @@ int main(void) {
 
     uart_puts("Hello from QEMU mps2-an505 Cortex-M33!\n");
 
+    // 整数演算を行うアセンブリ関数を呼び出す
     int result = fib(10);
     uart_print_int(result);
+    uart_putc('\n');
+
+    // 浮動小数点演算を行うアセンブリ関数を呼び出す
+    float a = 3.8f;
+    float b = 4.3f;
+    float c = fadd(a, b);
+    uart_print_int((int)c);
+    uart_putc('\n');
 
     while (1) {
     }

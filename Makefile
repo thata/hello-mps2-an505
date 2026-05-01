@@ -4,6 +4,8 @@ OBJCOPY = arm-none-eabi-objcopy
 CFLAGS = \
   -mcpu=cortex-m33 \
   -mthumb \
+  -mfpu=fpv5-sp-d16 \
+  -mfloat-abi=hard \
   -ffreestanding \
   -nostdlib \
   -Wall \
@@ -15,7 +17,7 @@ LDFLAGS = \
   -nostdlib \
   -Wl,-Map=main.map
 
-OBJS = startup.o main.o fib.o
+OBJS = startup.o main.o fib.o fadd.o
 
 all: main.elf main.bin
 

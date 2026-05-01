@@ -8,6 +8,8 @@ extern uint32_t _edata;
 extern uint32_t _sbss;
 extern uint32_t _ebss;
 
+#define SCB_CPACR (*(volatile uint32_t *)0xE000ED88u)
+
 void Reset_Handler(void);
 
 void Default_Handler(void) {
@@ -42,6 +44,10 @@ void (* const vector_table[])(void) = {
 };
 
 void Reset_Handler(void) {
+    SCB_CPACR |= (0xFu << 20);
+    __asm__ volatile ("dsb");
+    __asm__ volatile ("isb");
+
     uint32_t *src = &_sidata;
     uint32_t *dst = &_sdata;
 
